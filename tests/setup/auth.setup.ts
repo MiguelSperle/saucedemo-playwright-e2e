@@ -1,4 +1,4 @@
-import { test as setup, expect } from '../../fixtures';
+import { test as setup } from '../../fixtures';
 import { users } from '../../data/users';
 import { AUTH_STATE_PATH } from '../../constants'
 
@@ -11,15 +11,16 @@ import { AUTH_STATE_PATH } from '../../constants'
  * ser simulado por meio da injeção direta com cookies ou com localStorage no contexto do navegador.
 **/
 
-setup('configure authentication state', async ({ page }) => {
+setup('configure authentication state', async ({ page, baseURL }) => {
+  if (!baseURL) throw new Error('The baseURL is not configured');
+
   await page.context().addCookies([
     {
       name: 'session-username',
       value: users.STANDARD_USER.credentials.username,
-      domain: 'www.saucedemo.com',
-      path: '/',
+      url: baseURL,
       httpOnly: false,
-      secure: false,
+      secure: new URL(baseURL).protocol === 'https:',
       sameSite: 'Lax'
     }
   ]);
