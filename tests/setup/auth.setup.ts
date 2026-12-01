@@ -1,5 +1,5 @@
 import { test as setup } from '../../fixtures';
-import { users } from '../../data/users';
+import { user } from '../../data/user';
 import { AUTH_STATE_PATH } from '../../constants'
 
 /**
@@ -17,7 +17,7 @@ setup('configure authentication state', async ({ page, baseURL }) => {
   await page.context().addCookies([
     {
       name: 'session-username',
-      value: users.STANDARD_USER.credentials.username,
+      value: user.credentials.username,
       url: baseURL,
       httpOnly: false,
       secure: new URL(baseURL).protocol === 'https:',

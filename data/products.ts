@@ -3,12 +3,10 @@ type Product = {
     name: string;
 };
 
-type ProductKey = 'BACKPACK_PRODUCT';
-
-export const products = {
-    BACKPACK_PRODUCT: {
+export const products: Product[] = [
+    {
         id: 4,
         name: 'Sauce Labs Backpack',
     }
-} satisfies Record<ProductKey, Product>;
+];
 

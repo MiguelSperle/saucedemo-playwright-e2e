@@ -1,5 +1,5 @@
 import { test, expect } from '../fixtures';
-import { users } from '../data/users';
+import { user } from '../data/user';
 import { products } from '../data/products';
 import { AUTH_STATE_PATH } from '../constants';
 
@@ -16,14 +16,14 @@ test.describe('checkout', () => {
         await expect(page).toHaveURL('/checkout-step-one.html');
 
         await pm.onCheckoutInformationPage().enterCheckoutInformation(
-            users.STANDARD_USER.personalInfo.firstName,
-            users.STANDARD_USER.personalInfo.lastName,
-            users.STANDARD_USER.personalInfo.postalCode
+            user.profile.firstName,
+            user.profile.lastName,
+            user.profile.postalCode
         );
 
         await expect(page).toHaveURL('/checkout-step-two.html');
         await expect(pm.onCheckoutOverviewPage().products).toHaveCount(1);
-        await expect(pm.onCheckoutOverviewPage().productFilter(products.BACKPACK_PRODUCT.name)).toBeVisible();
+        await expect(pm.onCheckoutOverviewPage().productFilter(products[0].name)).toBeVisible();
         await expect(pm.onCheckoutOverviewPage().totalAmount).toBeVisible();
 
         await pm.onCheckoutOverviewPage().clickFinishButton();
@@ -49,7 +49,7 @@ test.describe('checkout', () => {
         await expect(page).toHaveURL('/checkout-step-one.html');
 
         await pm.onCheckoutInformationPage().enterCheckoutInformation(
-            users.STANDARD_USER.personalInfo.firstName, '', ''
+            user.profile.firstName, '', ''
         );
 
         await expect(pm.onCheckoutInformationPage().error).toHaveText('Error: Last Name is required');
@@ -61,9 +61,7 @@ test.describe('checkout', () => {
         await expect(page).toHaveURL('/checkout-step-one.html');
 
         await pm.onCheckoutInformationPage().enterCheckoutInformation(
-            users.STANDARD_USER.personalInfo.firstName,
-            users.STANDARD_USER.personalInfo.lastName,
-            ''
+            user.profile.firstName, user.profile.lastName, ''
         );
 
         await expect(pm.onCheckoutInformationPage().error).toHaveText('Error: Postal Code is required');

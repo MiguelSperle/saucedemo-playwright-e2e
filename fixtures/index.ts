@@ -26,7 +26,7 @@ export const test = base.extend<TestFixtures>({
     shoppingCartWithProduct: async ({ page }, use) => {
         await page.evaluate((product) => {
             window.localStorage.setItem('cart-contents', JSON.stringify([product.id]));
-        }, products.BACKPACK_PRODUCT);
+        }, products[0]);
 
         await page.reload({ waitUntil: 'load' });
 
