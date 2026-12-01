@@ -78,7 +78,7 @@ npx playwright show-report
 │   └── index.ts
 ├── data/                       # Dados de teste
 │   ├── products.ts
-│   └── users.ts
+│   └── user.ts
 ├── fixtures/                   # Fixtures personalizadas do Playwright
 │   └── index.ts
 ├── pages/                      # Page Objects, um para cada página
@@ -134,13 +134,12 @@ As fixtures em `fixtures/index.ts` estendem o `test` do Playwright com recursos 
 
 - `pm`: o Page Manager;
 - `shoppingCartWithProduct`: um carrinho que já contém um produto;
-- `shoppingCartWithMultipleProducts`: um carrinho que já contém vários produtos.
 
 Nos arquivos de teste, importe `test` e `expect` das fixtures, em vez de importá-los diretamente de `@playwright/test`.
 
 ### Dados de teste
 
-Os arquivos em `data/` armazenam os dados usados nos testes, como produtos e usuários. Isso evita repetir os mesmos valores nos arquivos de especificação.
+Os arquivos em `data/` armazenam os dados usados nos testes, como produtos e usuário. Isso evita repetir os mesmos valores nos arquivos de especificação.
 
 ### Constantes
 
