@@ -16,7 +16,6 @@ import { products } from '../data/products';
 type TestFixtures = {
     pm: PageManager;
     shoppingCartWithProduct: void;
-    shoppingCartWithMultipleProducts: void;
 };
 
 export const test = base.extend<TestFixtures>({
@@ -28,18 +27,6 @@ export const test = base.extend<TestFixtures>({
         await page.evaluate((product) => {
             window.localStorage.setItem('cart-contents', JSON.stringify([product.id]));
         }, products.BACKPACK_PRODUCT);
-
-        await page.reload({ waitUntil: 'load' });
-
-        await use();
-    },
-
-    shoppingCartWithMultipleProducts: async ({ page }, use) => {
-        await page.evaluate((products) => {
-            window.localStorage.setItem('cart-contents', JSON.stringify([
-                products.BACKPACK_PRODUCT.id, products.BIKE_LIGHT_PRODUCT.id
-            ]));
-        }, products);
 
         await page.reload({ waitUntil: 'load' });
 
