@@ -19,7 +19,7 @@ Projeto de automação de Testes End-to-End (E2E) para o site [Sauce Demo](https
 
 ## 🎯 Visão geral
 
-O objetivo deste projeto é validar os principais fluxos do Sauce Demo pela interface, simulando a interação de um usuário real com o site.
+O objetivo deste projeto é validar os principais fluxos do site [Sauce Demo](https://www.saucedemo.com), simulando o comportamento real de um usuário.
 
 ---
 
@@ -83,7 +83,7 @@ npx playwright show-report
 │   └── index.ts
 ├── pages/                      # Page Objects, um para cada página
 │   ├── manager/
-│   │   └── page-manager.ts      # Centraliza o acesso aos Page Objects
+│   │   └── page-manager.ts     # Centraliza o acesso aos Page Objects
 │   ├── authentication-page.ts
 │   ├── checkout-complete-page.ts
 │   ├── checkout-information-page.ts
@@ -133,7 +133,7 @@ A classe `PageManager` (`pages/manager/page-manager.ts`) cria e disponibiliza to
 As fixtures em `fixtures/index.ts` estendem o `test` do Playwright com recursos prontos para uso nos testes, como:
 
 - `pm`: o Page Manager;
-- `shoppingCartWithProduct`: um carrinho que já contém um produto;
+- `shoppingCartWithProduct`: armazena os produtos no LocalStorage para os testes que precisam de dados prévios;
 
 Nos arquivos de teste, importe `test` e `expect` das fixtures, em vez de importá-los diretamente de `@playwright/test`.
 
@@ -149,7 +149,7 @@ As constantes em `constants/index.ts` armazenam valores compartilhados entre os 
 
 O arquivo `tests/setup/auth.setup.ts` realiza a autenticação uma vez e salva a sessão em `playwright/.auth/user.json`. Os demais testes reutilizam essa sessão e começam já autenticados, o que torna a execução mais rápida.
 
-O arquivo `user.json` é gerado automaticamente e não deve ser editado manualmente.
+O arquivo `user.json` é gerado automaticamente e não deve ser editado manualmente. Ele não é enviado para o repositório do GitHub, ao invés disso, é criado apenas localmente, durante a execução dos testes.
 
 ---
 
