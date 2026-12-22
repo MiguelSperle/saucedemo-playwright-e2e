@@ -1,12 +1,9 @@
 import { test, expect } from '../fixtures';
 import { user } from '../data/user';
 import { products } from '../data/products';
-import { AUTH_STATE_PATH } from '../constants';
 
-test.use({ storageState: AUTH_STATE_PATH });
-
-test.describe('checkout', () => {
-    test.beforeEach(async ({ pm }) => {
+test.describe('E2E Tests - Checkout', () => {
+    test.beforeEach(async ({ pm, configureAuthenticationState }) => {
         await pm.onShoppingCartPage().goto()
     });
 

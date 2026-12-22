@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { validateEnvironmentVariable } from './utils/validation';
 import 'dotenv/config';
 
 export default defineConfig({
@@ -9,20 +10,15 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,   /* Opt out of parallel tests on CI. */
   reporter: 'html',
   use: {
-    baseURL: process.env.BASE_URL,
+    baseURL: validateEnvironmentVariable('BASE_URL', process.env.BASE_URL),
     trace: 'on-first-retry',
     testIdAttribute: 'data-test',
   },
   projects: [
     {
-      name: 'setup',
-      testMatch: '**/auth.setup.ts'
-    },
-
-    {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-      dependencies: ['setup']
+      testMatch: '**/*-spec.ts',
+      use: { ...devices['Desktop Chrome'] }
     }
   ]
 });

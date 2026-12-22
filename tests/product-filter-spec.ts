@@ -1,10 +1,7 @@
 import { test, expect } from '../fixtures';
-import { AUTH_STATE_PATH } from '../constants';
 
-test.use({ storageState: AUTH_STATE_PATH });
-
-test.describe('product filter', () => {
-    test.beforeEach(async ({ pm }) => {
+test.describe('E2E Tests - Product Filter', () => {
+    test.beforeEach(async ({ pm, configureAuthenticationState }) => {
         await pm.onInventoryPage().goto();
     });
 

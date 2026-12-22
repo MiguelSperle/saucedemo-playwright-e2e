@@ -1,12 +1,9 @@
 import { test, expect } from '../fixtures';
 import { products } from '../data/products';
-import { AUTH_STATE_PATH } from '../constants';
 
-test.use({ storageState: AUTH_STATE_PATH });
-
-test.describe('shopping cart', () => {
-    test.describe('from the inventory page', () => {
-        test.beforeEach(async ({ pm }) => {
+test.describe('E2E Tests - Shopping Cart', () => {
+    test.describe('From the inventory page', () => {
+        test.beforeEach(async ({ pm, configureAuthenticationState }) => {
             await pm.onInventoryPage().goto();
         });
 
@@ -36,7 +33,7 @@ test.describe('shopping cart', () => {
         });
     });
 
-    test.describe('from the product details page', () => {
+    test.describe('From the product details page', () => {
         test.beforeEach(async ({ pm }) => {
             await pm.onProductDetailsPage().goto(products[0].id);
         });
@@ -67,7 +64,7 @@ test.describe('shopping cart', () => {
         });
     });
 
-    test.describe('from the shopping cart page', () => {
+    test.describe('From the shopping cart page', () => {
         test.beforeEach(async ({ pm }) => {
             await pm.onShoppingCartPage().goto();
         });

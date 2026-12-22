@@ -1,10 +1,9 @@
 import { test, expect } from '../fixtures';
 import { user } from '../data/user';
 import { products } from '../data/products';
-import { AUTH_STATE_PATH } from '../constants';
 import { Cookie } from '@playwright/test';
 
-test.describe('authentication', () => {
+test.describe('E2E Tests - Authentication', () => {
   test.beforeEach(async ({ pm }) => {
     await pm.onAuthenticationPage().goto();
   });
@@ -38,10 +37,8 @@ test.describe('authentication', () => {
     await expect(pm.onAuthenticationPage().error).toHaveText('Epic sadface: Username and password do not match any user in this service');
   });
 
-  test.describe('logout', () => {
-    test.use({ storageState: AUTH_STATE_PATH });
-
-    test('should end the session when log out', { tag: '@smoke' }, async ({ pm, page }) => {
+  test.describe('Logout', () => {
+    test('should end the session when log out', { tag: '@smoke' }, async ({ pm, configureAuthenticationState, page }) => {
       await pm.onInventoryPage().goto();
 
       await pm.onInventoryPage().logout();
