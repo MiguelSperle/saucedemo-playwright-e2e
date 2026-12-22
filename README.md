@@ -61,7 +61,7 @@ npx playwright test
 npx playwright test tests/authentication-spec.ts
 
 # Executa um teste pelo título
-npx playwright test -g "should authenticate successfully"
+npx playwright test -g "should add a product to the shopping cart"
 
 # Executa com o modo de interface do Playwright
 npx playwright test --ui
