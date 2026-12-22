@@ -34,7 +34,7 @@ test.describe('E2E Tests - Shopping Cart', () => {
     });
 
     test.describe('From the product details page', () => {
-        test.beforeEach(async ({ pm }) => {
+        test.beforeEach(async ({ pm, configureAuthenticationState }) => {
             await pm.onProductDetailsPage().goto(products[0].id);
         });
 
@@ -65,7 +65,7 @@ test.describe('E2E Tests - Shopping Cart', () => {
     });
 
     test.describe('From the shopping cart page', () => {
-        test.beforeEach(async ({ pm }) => {
+        test.beforeEach(async ({ pm, configureAuthenticationState }) => {
             await pm.onShoppingCartPage().goto();
         });
 

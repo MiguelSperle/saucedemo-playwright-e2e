@@ -1,6 +1,6 @@
-# Sauce Demo – E2E Tests
+# Sauce Demo – Testes End-to-End (E2E)
 
-Projeto de automação de Testes End-to-End (E2E) para o site [Sauce Demo](https://www.saucedemo.com), desenvolvido com **Playwright** e **TypeScript**, seguindo o padrão de projeto **Page Object Model (POM)**.
+Projeto de automação de Testes End-to-End (E2E) para o site [Sauce Demo](https://www.saucedemo.com), desenvolvido com **Playwright** e **TypeScript**, seguindo o padrão **Page Object Model (POM)**.
 
 > 📌 **Status:** Concluído.
 
@@ -17,7 +17,7 @@ Projeto de automação de Testes End-to-End (E2E) para o site [Sauce Demo](https
 
 ## Visão geral
 
-O objetivo deste projeto é validar os principais fluxos do site [Sauce Demo](https://www.saucedemo.com), simulando o comportamento real de um usuário.
+O objetivo deste projeto é validar os principais fluxos do site [SauceDemo](https://www.saucedemo.com), simulando o comportamento real de um usuário.
 
 Esse projeto contém 24 cenários de teste automatizados, incluindo autenticação, controle de acesso a páginas protegidas, gerenciamento do carrinho, ordenação de produtos e finalização da compra. Também há verificação de situações como credenciais inválidas, campos de login vazios e informações de checkout incompletas.
 
