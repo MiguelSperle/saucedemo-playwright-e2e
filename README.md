@@ -6,7 +6,7 @@ Projeto de automação de Testes End-to-End (E2E) para o site [SauceDemo](https:
 
 ---
 
-## Sumário
+## 📑 Sumário
 
 1. [Visão geral](#visão-geral)
 2. [Pré-requisitos e instalação](#pré-requisitos-e-instalação)
