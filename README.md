@@ -19,7 +19,7 @@ Projeto de automação de Testes End-to-End (E2E) para o site [SauceDemo](https:
 
 O objetivo deste projeto é validar os principais fluxos do site [SauceDemo](https://www.saucedemo.com), simulando o comportamento real de um usuário.
 
-Esse projeto contém 24 cenários de teste automatizados, incluindo autenticação, controle de acesso a páginas protegidas, gerenciamento do carrinho, ordenação de produtos e finalização da compra. A cobertura contempla ainda situações comuns, como tentativas de autenticação com credenciais inválidas, campos vazios e informações de checkout incompletas.
+Esse projeto contém 24 cenários de teste automatizados, que abrangem autenticação, gestão do carrinho de compras, ordenação de produtos e finalização da compra, além de situações comuns, como credenciais inválidas, campos vazios e dados de checkout incompletos.
 
 ---
 
