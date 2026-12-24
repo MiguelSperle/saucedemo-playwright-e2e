@@ -2,7 +2,7 @@
 
 Projeto de automação de Testes End-to-End (E2E) para o site [SauceDemo](https://www.saucedemo.com), desenvolvido com **Playwright** e **TypeScript**, seguindo o padrão **Page Object Model (POM)** e boas práticas, como a criação e reutilização de **Fixtures** para compartilhar recursos e preparar os cenários de teste.
 
-> 📌 **Status:** Concluído.
+> 📌 **status:** concluído.
 
 ---
 
